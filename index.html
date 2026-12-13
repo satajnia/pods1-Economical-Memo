@@ -1,0 +1,714 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Housing (VPO), Proximity Retail & Financial Dossier — Minimum Viable Pod (MVP)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Exact A4 Portrait Print Configuration */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .doc-wrapper {
+        max-width: none !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 14mm 15mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 antialiased pt-16 pb-12">
+
+  <!-- Floating Top Toolbar -->
+  <header class="no-print fixed top-0 inset-x-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="bg-teal-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">VPO &amp; CAPEX</span>
+      <span class="text-slate-100 text-xs sm:text-sm font-semibold truncate">Housing, Retail &amp; Financial Dossier — MVP Pod</span>
+    </div>
+    <button id="btn-print" type="button" class="bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 active:scale-95 transition text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2 shrink-0 cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+      </svg>
+      <span>Save as PDF</span>
+    </button>
+  </header>
+
+  <!-- 6-Page A4 Document Wrapper -->
+  <main class="doc-wrapper max-w-4xl mx-auto px-3 sm:px-6 flex flex-col gap-6">
+
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <section class="a4-sheet bg-gradient-to-br from-slate-950 via-teal-950 to-slate-900 text-slate-100 rounded-2xl p-6 sm:p-12 shadow-2xl flex flex-col justify-between min-h-[540px]">
+      <div>
+        <div class="inline-block border border-teal-400/40 bg-teal-950/60 text-teal-300 font-mono-tech text-xs px-3 py-1.5 rounded-md uppercase tracking-wider mb-6">
+          Architectural Program &amp; Financial Feasibility · Ed. 2026
+        </div>
+        <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5">
+          SOCIAL HOUSING (VPO), PROXIMITY RETAIL &amp; FINANCIAL DOSSIER
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl mb-8">
+          Detailed Technical Specifications by Regulated Housing Typology (VPO), Light Neighborhood Commercial Allocation (Dental Clinic, Hair Salon, Wellness &amp; Bio-Market), Parking Schedule, and Full CAPEX/OPEX Viability Model for 1 Minimum Viable Pod (MVP).
+        </p>
+
+        <!-- 4 KPI Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/15">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Residential Program (11,100 m²)</div>
+            <div class="font-mono-tech text-lg sm:text-xl font-bold text-teal-300">176 VPO Units (4 Types)</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Light Proximity Retail (Level 3)</div>
+            <div class="font-mono-tech text-lg sm:text-xl font-bold text-teal-300">600 m² · 7 Services</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Total Gross CAPEX (1 Pod)</div>
+            <div class="font-mono-tech text-lg sm:text-xl font-bold text-teal-300">€37,866,810 Gross CAPEX</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Sale Margin / BTR NOI</div>
+            <div class="font-mono-tech text-lg sm:text-xl font-bold text-teal-300">+€2.81M (7.4%) / €1.50M/yr</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5 mt-8 border-t border-white/15 flex items-center justify-between text-xs text-slate-400">
+        <span>Companion Dossier to Technical Memorandum v3.0</span>
+        <span class="font-mono-tech font-bold text-teal-300">Page 1 of 6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: TABLE OF CONTENTS ==================== -->
+    <section id="toc" class="a4-sheet bg-white rounded-2xl p-6 sm:p-10 shadow-xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b-2 border-teal-700 pb-2 mb-6 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <span>VPO Housing, Retail &amp; Financial Dossier · MVP Pod</span>
+          <span class="text-teal-700">Table of Contents</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pb-3 mb-4 border-b border-slate-200 flex items-center gap-3">
+          <span class="bg-teal-700 text-white font-mono-tech text-sm px-2.5 py-1 rounded">00</span>
+          <span>Table of Contents</span>
+        </h2>
+
+        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+          This document breaks down the architectural allocation of the <strong>11,700 m²</strong> upper net floor area (Levels 3–11) and <strong>517 terraced parking spaces</strong> (Levels 0–2) into four regulated Social Housing (VPO) typologies, seven low-impact neighborhood retail modules, and a bankable financial feasibility study.
+        </p>
+
+        <nav class="divide-y divide-dashed divide-slate-300">
+          <a href="#sec-1" class="py-3.5 flex items-baseline justify-between gap-4 hover:text-teal-700 transition group">
+            <span class="text-sm sm:text-base font-medium text-slate-800 group-hover:text-teal-700"><strong class="font-bold text-slate-950">01.</strong> Technical Specifications by Social Housing Typology (VPO-A to VPO-D)</span>
+            <span class="font-mono-tech text-xs sm:text-sm font-bold text-teal-700 shrink-0">Page 3</span>
+          </a>
+          <a href="#sec-2" class="py-3.5 flex items-baseline justify-between gap-4 hover:text-teal-700 transition group">
+            <span class="text-sm sm:text-base font-medium text-slate-800 group-hover:text-teal-700"><strong class="font-bold text-slate-950">02.</strong> Light Proximity Commercial Program (Level 3 — 600 m²) &amp; Parking Schedule</span>
+            <span class="font-mono-tech text-xs sm:text-sm font-bold text-teal-700 shrink-0">Page 4</span>
+          </a>
+          <a href="#sec-3" class="py-3.5 flex items-baseline justify-between gap-4 hover:text-teal-700 transition group">
+            <span class="text-sm sm:text-base font-medium text-slate-800 group-hover:text-teal-700"><strong class="font-bold text-slate-950">03.</strong> Capital Expenditure (CAPEX) Breakdown &amp; Industrialized Cost Structure</span>
+            <span class="font-mono-tech text-xs sm:text-sm font-bold text-teal-700 shrink-0">Page 5</span>
+          </a>
+          <a href="#sec-4" class="py-3.5 flex items-baseline justify-between gap-4 hover:text-teal-700 transition group">
+            <span class="text-sm sm:text-base font-medium text-slate-800 group-hover:text-teal-700"><strong class="font-bold text-slate-950">04.</strong> Revenue Models (Regulated Sale vs. Build-to-Rent) &amp; Hybrid Strategy</span>
+            <span class="font-mono-tech text-xs sm:text-sm font-bold text-teal-700 shrink-0">Page 6</span>
+          </a>
+        </nav>
+
+        <div class="mt-8 bg-teal-50 border-l-4 border-teal-700 rounded-r-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="font-bold text-teal-800 mb-1">Executive Financial Highlight</div>
+          Dry off-site modular prefabrication (14-month assembly) keeps total turnkey CAPEX at <strong>€37,866,810</strong> (<strong>€215,152/unit</strong> all-inclusive). Combining <strong>€5.31M</strong> in public energy/accessibility grants with <strong>€6.18M</strong> from the upfront sale of commercial units and non-VPO surplus parking reduces net Build-to-Rent debt to <strong>€26.38M</strong>, delivering a <strong>5.68% net Yield on Cost</strong> (or <strong>4.78%</strong> net after ongoing OPEX).
+        </div>
+      </div>
+
+      <div class="pt-3 mt-6 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Minimum Viable Pod (MVP) · Housing &amp; Economic Dossier</span>
+        <span class="font-mono-tech font-bold text-teal-700">Page 2 of 6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SECTION 01 VPO TYPOLOGIES ==================== -->
+    <section id="sec-1" class="a4-sheet bg-white rounded-2xl p-6 sm:p-10 shadow-xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b-2 border-teal-700 pb-2 mb-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <span>VPO Housing, Retail &amp; Financial Dossier · MVP Pod</span>
+          <span class="text-teal-700">01 · VPO Housing Typologies</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 pb-2 mb-3 border-b border-slate-200 flex items-center gap-2.5">
+          <span class="bg-teal-700 text-white font-mono-tech text-xs px-2 py-1 rounded">01</span>
+          <span>Technical Specifications by VPO Typology</span>
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+          Levels 4 to 11 (+12.8 m to +35.2 m) allocate <strong>11,100 m²</strong> of net usable floor area across <strong>176 modular Social Housing (VPO) units</strong>, configured via 1.5 m movable basalt-fiber/aerogel partitions. Every unit includes Class III acoustic insulation (<code class="bg-slate-100 px-1 py-0.5 rounded font-mono-tech text-xs">R'w ≥ 58 dB</code>), <code class="bg-slate-100 px-1 py-0.5 rounded font-mono-tech text-xs">EI-120</code> wet firebreaks, zero-RF indoor <strong>FTTR + Li-Fi</strong> connectivity, fiber TV/radio (<strong>RFoG</strong>), and direct access to the 4 m terraced perimeter garden.
+        </p>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl mb-4">
+          <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-2 font-semibold">VPO Typology</th>
+                <th class="p-2 font-semibold">Protection Regime</th>
+                <th class="p-2 font-semibold">Net Area</th>
+                <th class="p-2 font-semibold">Eq.</th>
+                <th class="p-2 font-semibold">Units</th>
+                <th class="p-2 font-semibold">Total Area</th>
+                <th class="p-2 font-semibold">Parking</th>
+                <th class="p-2 font-semibold">VPO Sale Price</th>
+                <th class="p-2 font-semibold">Rent/mo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">VPO-A (1-Bed Studio)</td>
+                <td class="p-2">Special Regime / Youth</td>
+                <td class="p-2 font-mono-tech">45 m²</td>
+                <td class="p-2 font-mono-tech">0.75</td>
+                <td class="p-2 font-mono-tech">38</td>
+                <td class="p-2 font-mono-tech">1,710 m²</td>
+                <td class="p-2">1 bay</td>
+                <td class="p-2 font-mono-tech">€83,250 (€1,850/m²)</td>
+                <td class="p-2 font-mono-tech">€460/mo</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">VPO-B (2-Bed Standard)</td>
+                <td class="p-2">General VPO Regime</td>
+                <td class="p-2 font-mono-tech">60 m²</td>
+                <td class="p-2 font-mono-tech">1.00</td>
+                <td class="p-2 font-mono-tech">77</td>
+                <td class="p-2 font-mono-tech">4,620 m²</td>
+                <td class="p-2">2 bays</td>
+                <td class="p-2 font-mono-tech">€126,000 (€2,100/m²)</td>
+                <td class="p-2 font-mono-tech">€620/mo</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">VPO-C (3-Bed Family)</td>
+                <td class="p-2">Limited Price (VPPL)</td>
+                <td class="p-2 font-mono-tech">75 m²</td>
+                <td class="p-2 font-mono-tech">1.25</td>
+                <td class="p-2 font-mono-tech">48</td>
+                <td class="p-2 font-mono-tech">3,600 m²</td>
+                <td class="p-2">2 bays</td>
+                <td class="p-2 font-mono-tech">€168,750 (€2,250/m²)</td>
+                <td class="p-2 font-mono-tech">€760/mo</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">VPO-D (4-Bed / PRM)</td>
+                <td class="p-2">Large Family / Access</td>
+                <td class="p-2 font-mono-tech">90 m²</td>
+                <td class="p-2 font-mono-tech">1.50</td>
+                <td class="p-2 font-mono-tech">13</td>
+                <td class="p-2 font-mono-tech">1,170 m²</td>
+                <td class="p-2">2 bays</td>
+                <td class="p-2 font-mono-tech">€202,500 (€2,250/m²)</td>
+                <td class="p-2 font-mono-tech">€860/mo</td>
+              </tr>
+              <tr class="bg-teal-50 font-bold text-slate-950 border-t-2 border-teal-700">
+                <td class="p-2">Total Residential VPO</td>
+                <td class="p-2">Blended Regulated Mix</td>
+                <td class="p-2 font-mono-tech">63.1 m²</td>
+                <td class="p-2 font-mono-tech">185.0</td>
+                <td class="p-2 font-mono-tech">176</td>
+                <td class="p-2 font-mono-tech">11,100 m²</td>
+                <td class="p-2 font-mono-tech">314 bays</td>
+                <td class="p-2 font-mono-tech">€23,598,000</td>
+                <td class="p-2 font-mono-tech">€1,354,560/yr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-sm font-bold text-teal-800 mb-2">1.1 Architectural &amp; Technical Breakdown per Typology</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+          <li><strong>VPO-A (45 m² — 38 units, Levels 10–11):</strong> Designed for young adults, seniors, or single-person households. Open-plan living/kitchen (26 m²) separated from the bedroom (12 m²) by a 1.5 m movable acoustic partition, accessible bathroom (4.5 m²), and greywater laundry niche (2.5 m²). Includes 1 parking bay with 7.4 kW EV pre-wiring.</li>
+          <li><strong>VPO-B (60 m² — 77 units, Levels 6–9):</strong> Core structural module of the Pod. Two double bedrooms (12.5 m² and 10.5 m²), living-dining area with integrated kitchen (26 m²), main bathroom (5 m²), utility/laundry room (3 m²), and direct connection to the 5-fraction pneumatic waste chutes in the 2 m radial corridor. Includes <strong>2 parking bays</strong>.</li>
+          <li><strong>VPO-C (75 m² — 48 units, Levels 4–6):</strong> 1.25-module family residence featuring 3 bedrooms, 2 full bathrooms, a dedicated remote-work alcove with direct <strong>FTTR</strong> fiber and high-density <strong>Li-Fi</strong> luminaire, and dual daylight frontage onto the 4 m perimeter garden. Includes 2 parking bays and a 10 m² technical storage room.</li>
+          <li><strong>VPO-D (90 m² — 13 units, Level 4):</strong> 1.5-module dual-aspect home for large families and Persons with Reduced Mobility (<strong>PRM</strong>). Because the continuous 8 m boulevard-ramp eliminates all steps across the entire building, VPO-D achieves 100% universal accessibility without elevators, featuring 1.80 m turning circles, 4 bedrooms, 2 adapted bathrooms, and 2 oversized parking bays (3.60 × 5.00 m).</li>
+        </ul>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Minimum Viable Pod (MVP) · Housing &amp; Economic Dossier</span>
+        <span class="font-mono-tech font-bold text-teal-700">Page 3 of 6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SECTION 02 PROXIMITY RETAIL ==================== -->
+    <section id="sec-2" class="a4-sheet bg-white rounded-2xl p-6 sm:p-10 shadow-xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b-2 border-teal-700 pb-2 mb-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <span>VPO Housing, Retail &amp; Financial Dossier · MVP Pod</span>
+          <span class="text-teal-700">02 · Light Proximity Retail</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 pb-2 mb-3 border-b border-slate-200 flex items-center gap-2.5">
+          <span class="bg-teal-700 text-white font-mono-tech text-xs px-2 py-1 rounded">02</span>
+          <span>Light Proximity Commercial Program (Level 3 — 600 m²)</span>
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+          To preserve indoor acoustic serenity (<code class="bg-slate-100 px-1 py-0.5 rounded font-mono-tech text-xs">&lt; 42 dB(A)</code> in the central atrium), zero combustion exhaust, and zero heavy truck logistics, <strong>600 m²</strong> (10 base modules) on <strong>Level 3</strong> (+9.6 m, directly linked to the main boulevard-ramp and tangent plaza) are dedicated exclusively to clean healthcare, personal care, daily bio-retail, and neighborhood workspaces.
+        </p>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl mb-4">
+          <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-2 font-semibold">Commercial / Service Activity</th>
+                <th class="p-2 font-semibold">Area</th>
+                <th class="p-2 font-semibold">Rent/m²/mo</th>
+                <th class="p-2 font-semibold">Annual Rent</th>
+                <th class="p-2 font-semibold">Sale Value</th>
+                <th class="p-2 font-semibold">Bays</th>
+                <th class="p-2 font-semibold">Specific Technical Requirements</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Dental &amp; Oral Health Clinic</td>
+                <td class="p-2 font-mono-tech">90 m²</td>
+                <td class="p-2 font-mono-tech">€18.00</td>
+                <td class="p-2 font-mono-tech">€19,440</td>
+                <td class="p-2 font-mono-tech">€225,000</td>
+                <td class="p-2 font-mono-tech">3 / 5</td>
+                <td class="p-2">Amalgam separator drain, anti-vibration compressor slab, X-ray room shielding.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">Hair Salon, Aesthetics &amp; Barber</td>
+                <td class="p-2 font-mono-tech">60 m²</td>
+                <td class="p-2 font-mono-tech">€16.00</td>
+                <td class="p-2 font-mono-tech">€11,520</td>
+                <td class="p-2 font-mono-tech">€141,000</td>
+                <td class="p-2 font-mono-tech">2 / 4</td>
+                <td class="p-2">Greywater heat-recovery loop for DHW and HEPA/activated-carbon air filtration.</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Physiotherapy &amp; Rehab Center</td>
+                <td class="p-2 font-mono-tech">90 m²</td>
+                <td class="p-2 font-mono-tech">€16.50</td>
+                <td class="p-2 font-mono-tech">€17,820</td>
+                <td class="p-2 font-mono-tech">€216,000</td>
+                <td class="p-2 font-mono-tech">2 / 5</td>
+                <td class="p-2">Step-free access from 8 m ramp and decoupled floating acoustic floor (<code class="font-mono-tech">L'n,w ≤ 40 dB</code>).</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">Parapharmacy, Optics &amp; Audiology</td>
+                <td class="p-2 font-mono-tech">60 m²</td>
+                <td class="p-2 font-mono-tech">€17.50</td>
+                <td class="p-2 font-mono-tech">€12,600</td>
+                <td class="p-2 font-mono-tech">€147,000</td>
+                <td class="p-2 font-mono-tech">2 / 4</td>
+                <td class="p-2">Soundproof audiometry booth leveraging Pod acoustic envelope; climate-controlled stock.</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Organic Minimarket &amp; Artisan Bakery</td>
+                <td class="p-2 font-mono-tech">120 m²</td>
+                <td class="p-2 font-mono-tech">€15.00</td>
+                <td class="p-2 font-mono-tech">€21,600</td>
+                <td class="p-2 font-mono-tech">€276,000</td>
+                <td class="p-2 font-mono-tech">3 / 8</td>
+                <td class="p-2">Fresh local produce &amp; zero-combustion electric ovens; light van bay on Level 2 below.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">Neighborhood Coworking &amp; Advisory</td>
+                <td class="p-2 font-mono-tech">120 m²</td>
+                <td class="p-2 font-mono-tech">€14.50</td>
+                <td class="p-2 font-mono-tech">€20,880</td>
+                <td class="p-2 font-mono-tech">€270,000</td>
+                <td class="p-2 font-mono-tech">2 / 6</td>
+                <td class="p-2">Symmetric FTTR + low-RF Li-Fi networking (<em>Baubiologie</em>) and direct garden access.</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Self-Service Laundry &amp; Smart Lockers</td>
+                <td class="p-2 font-mono-tech">60 m²</td>
+                <td class="p-2 font-mono-tech">€14.00</td>
+                <td class="p-2 font-mono-tech">€10,080</td>
+                <td class="p-2 font-mono-tech">€132,000</td>
+                <td class="p-2 font-mono-tech">1 / 3</td>
+                <td class="p-2">Washers fed by recycled greywater loop; smart parcel lockers isolated from housing rings.</td>
+              </tr>
+              <tr class="bg-teal-50 font-bold text-slate-950 border-t-2 border-teal-700">
+                <td class="p-2">Total Proximity Retail Sector</td>
+                <td class="p-2 font-mono-tech">600 m²</td>
+                <td class="p-2 font-mono-tech">€15.83 avg</td>
+                <td class="p-2 font-mono-tech">€113,940/yr</td>
+                <td class="p-2 font-mono-tech">€1,407,000</td>
+                <td class="p-2 font-mono-tech">50 bays</td>
+                <td class="p-2">15 staff + 35 client bays · Zero combustion fumes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-teal-50 border-l-4 border-teal-700 rounded-r-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="font-bold text-teal-800 mb-1">Parking Allocation Balance (517 Total Terraced Spaces across Levels 0–2)</div>
+          Out of <strong>517 spaces</strong>, the 176 VPO units absorb <strong>314 dedicated spaces</strong> (1.78 spaces/unit) and the 7 retail units utilize <strong>50 spaces</strong> (15 staff + 35 rotating client bays), leaving a <strong>153-space surplus buffer</strong> for residential visitors, shared EV fleets, and technical maintenance.
+        </div>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Minimum Viable Pod (MVP) · Housing &amp; Economic Dossier</span>
+        <span class="font-mono-tech font-bold text-teal-700">Page 4 of 6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: SECTION 03 CAPEX & INTERACTIVE EXPLORER ==================== -->
+    <section id="sec-3" class="a4-sheet bg-white rounded-2xl p-6 sm:p-10 shadow-xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b-2 border-teal-700 pb-2 mb-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <span>VPO Housing, Retail &amp; Financial Dossier · MVP Pod</span>
+          <span class="text-teal-700">03 · CAPEX &amp; Interactive Explorer</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 pb-2 mb-3 border-b border-slate-200 flex items-center gap-2.5">
+          <span class="bg-teal-700 text-white font-mono-tech text-xs px-2 py-1 rounded">03</span>
+          <span>Capital Expenditure (CAPEX) &amp; Cost Structure</span>
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+          Off-site industrialized manufacturing of UHPFRC rings, basalt-fiber/aerogel residential capsules, and dry-bolted ETFE dome triangles reduces on-site construction to <strong>14 months</strong>, yielding a turnkey gross investment of <strong>€37,866,810</strong> (€215,152 per habitable unit all-inclusive).
+        </p>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl mb-4">
+          <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-2 font-semibold">CAPEX Cost Chapter</th>
+                <th class="p-2 font-semibold">Quantity / Basis</th>
+                <th class="p-2 font-semibold">Unit Cost</th>
+                <th class="p-2 font-semibold">Total Amount (€)</th>
+                <th class="p-2 font-semibold">Share</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">1. VPO Residential Construction</td>
+                <td class="p-2">11,100 m² net area</td>
+                <td class="p-2 font-mono-tech">€1,620 / m²</td>
+                <td class="p-2 font-mono-tech">€17,982,000</td>
+                <td class="p-2 font-mono-tech">47.5%</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">2. Terraced Parking Decks (Levels 0–2)</td>
+                <td class="p-2">517 spaces (Water Mist &amp; EV)</td>
+                <td class="p-2 font-mono-tech">€14,500 / space</td>
+                <td class="p-2 font-mono-tech">€7,496,500</td>
+                <td class="p-2 font-mono-tech">19.8%</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">3. ETFE Dome, 600 kWp Mobile PV, Mast, Men-Shin &amp; Edge AI</td>
+                <td class="p-2">Turnkey envelope &amp; smart core</td>
+                <td class="p-2">Lump sum</td>
+                <td class="p-2 font-mono-tech">€6,850,000</td>
+                <td class="p-2 font-mono-tech">18.1%</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">4. Proximity Commercial Shell &amp; Core</td>
+                <td class="p-2">600 m² net area</td>
+                <td class="p-2 font-mono-tech">€1,480 / m²</td>
+                <td class="p-2 font-mono-tech">€888,000</td>
+                <td class="p-2 font-mono-tech">2.3%</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">5. Soft Costs, Engineering, Geotechnical &amp; Permits</td>
+                <td class="p-2">14.0% over direct works</td>
+                <td class="p-2 font-mono-tech">14.0%</td>
+                <td class="p-2 font-mono-tech">€4,650,310</td>
+                <td class="p-2 font-mono-tech">12.3%</td>
+              </tr>
+              <tr class="bg-teal-50 font-bold text-slate-950 border-t-2 border-teal-700">
+                <td class="p-2">Total Gross Turnkey CAPEX (1 MVP Pod)</td>
+                <td class="p-2">176 VPO + 7 Retail + 517 Bays</td>
+                <td class="p-2 font-mono-tech">€215,152 / unit</td>
+                <td class="p-2 font-mono-tech">€37,866,810</td>
+                <td class="p-2 font-mono-tech">100.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Financial & Space Explorer Widget -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <div class="no-print flex flex-wrap gap-1.5 mb-3" id="explorer-tabs">
+            <button type="button" data-view="capex" class="tab-btn bg-teal-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition">1. CAPEX Structure</button>
+            <button type="button" data-view="sale" class="tab-btn bg-slate-200 text-slate-800 hover:bg-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition">2. VPO Sale Inflows</button>
+            <button type="button" data-view="btr" class="tab-btn bg-slate-200 text-slate-800 hover:bg-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition">3. Build-to-Rent Cash Flow</button>
+            <button type="button" data-view="parking" class="tab-btn bg-slate-200 text-slate-800 hover:bg-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition">4. 517 Parking Allocation</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3" id="explorer-kpis"></div>
+          <div class="space-y-2" id="explorer-bars"></div>
+        </div>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Minimum Viable Pod (MVP) · Housing &amp; Economic Dossier</span>
+        <span class="font-mono-tech font-bold text-teal-700">Page 5 of 6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: SECTION 04 REVENUE MODELS & FINANCING ==================== -->
+    <section id="sec-4" class="a4-sheet bg-white rounded-2xl p-6 sm:p-10 shadow-xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b-2 border-teal-700 pb-2 mb-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <span>VPO Housing, Retail &amp; Financial Dossier · MVP Pod</span>
+          <span class="text-teal-700">04 · Financial Viability &amp; Strategy</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 pb-2 mb-3 border-b border-slate-200 flex items-center gap-2.5">
+          <span class="bg-teal-700 text-white font-mono-tech text-xs px-2 py-1 rounded">04</span>
+          <span>Revenue Models &amp; Hybrid Financing Strategy</span>
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+          The project is bankable under two pure development models—<strong>Regulated VPO Sale</strong> or long-term <strong>Affordable Build-to-Rent (BTR)</strong>—as well as an optimized <strong>Hybrid BTR Structure</strong> that unlocks immediate liquidity from non-regulated commercial and surplus assets.
+        </p>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl mb-4">
+          <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-2 font-semibold">Financial Metric / Line Item</th>
+                <th class="p-2 font-semibold">Model 1: VPO Sale</th>
+                <th class="p-2 font-semibold">Model 2: Pure BTR</th>
+                <th class="p-2 font-semibold">Model 3: Hybrid BTR (Recommended)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">VPO Housing (176 units)</td>
+                <td class="p-2 font-mono-tech">€23,598,000 (Sold)</td>
+                <td class="p-2 font-mono-tech">€1,354,560 / yr rent</td>
+                <td class="p-2 font-mono-tech">€1,354,560 / yr rent</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">VPO Dedicated Parking (314 bays)</td>
+                <td class="p-2 font-mono-tech">€5,595,000 (Sold)</td>
+                <td class="p-2 font-mono-tech">€107,640 / yr (2nd bay)</td>
+                <td class="p-2 font-mono-tech">€107,640 / yr (2nd bay)</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Surplus &amp; Retail Parking (203 bays)</td>
+                <td class="p-2 font-mono-tech">€4,770,500 (Sold)</td>
+                <td class="p-2 font-mono-tech">€158,340 / yr rent</td>
+                <td class="p-2 font-mono-tech font-bold text-teal-800">€4,770,500 (Upfront Sale)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">Proximity Retail Units (600 m²)</td>
+                <td class="p-2 font-mono-tech">€1,407,000 (Sold)</td>
+                <td class="p-2 font-mono-tech">€113,940 / yr rent</td>
+                <td class="p-2 font-mono-tech font-bold text-teal-800">€1,407,000 (Upfront Sale)</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Public Energy, Water &amp; VPO Grants</td>
+                <td class="p-2 font-mono-tech">€5,311,000</td>
+                <td class="p-2 font-mono-tech">€5,311,000 (Net €32.56M)</td>
+                <td class="p-2 font-mono-tech font-bold text-teal-800">€5,311,000 (Net €26.38M)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2 font-semibold text-slate-900">PV Electricity Surplus (520 MWh/yr)</td>
+                <td class="p-2">Transferred to HOA</td>
+                <td class="p-2 font-mono-tech">€72,800 / yr</td>
+                <td class="p-2 font-mono-tech">€72,800 / yr</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-slate-900">Annual Operating Expenses (OPEX)</td>
+                <td class="p-2">Covered by HOA</td>
+                <td class="p-2 font-mono-tech text-rose-700">-€310,000 / yr</td>
+                <td class="p-2 font-mono-tech text-rose-700">-€275,000 / yr</td>
+              </tr>
+              <tr class="bg-teal-50 font-bold text-slate-950 border-t-2 border-teal-700">
+                <td class="p-2">Net Capital / Return Outcome</td>
+                <td class="p-2 font-mono-tech">+€2,814,690 (7.4% ROI)</td>
+                <td class="p-2 font-mono-tech">€1,497,280/yr (4.60% Yield)</td>
+                <td class="p-2 font-mono-tech">€1,260,000/yr on €26.38M (4.78% Yield)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-sm font-bold text-teal-800 mb-2">4.1 Strategic Recommendations for Institutional &amp; Public Financing</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed mb-4">
+          <li><strong>EIB &amp; Green Affordable Housing Credit Lines:</strong> By certifying net-positive annual energy (+520,000 kWh/yr in sunny climates), 92% greywater recirculation, and 100% step-free accessibility, the Pod qualifies for 25-to-30-year preferential loans from the <strong>European Investment Bank (EIB)</strong> and national green housing banks covering up to 75–80% of net CAPEX.</li>
+          <li><strong>HOA Fee Reduction (&gt;60%) for VPO Residents:</strong> Directing the mobile PV solar surplus and rotating visitor parking revenues to the community association slashes monthly maintenance fees for protected-housing families by over 60%, eliminating common-charge delinquency risks.</li>
+        </ul>
+
+        <div class="bg-teal-50 border-l-4 border-teal-700 rounded-r-xl p-3.5 text-xs text-slate-700">
+          <div class="font-bold text-teal-800 mb-1">GitHub Pages &amp; Investor Package Ready</div>
+          Self-contained static HTML file (<code class="bg-white px-1.5 py-0.5 rounded font-mono-tech">vpo_retail_financial_dossier_en.html</code>) engineered for direct hosting on GitHub Pages alongside <code class="bg-white px-1.5 py-0.5 rounded font-mono-tech">biomimetic_pod_en.html</code> (3D simulation) and <code class="bg-white px-1.5 py-0.5 rounded font-mono-tech">technical_memorandum_mvp.html</code> (Engineering Memorandum).
+        </div>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Minimum Viable Pod (MVP) · Housing &amp; Economic Dossier</span>
+        <span class="font-mono-tech font-bold text-teal-700">Page 6 of 6</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const VIEWS = {
+        capex: {
+          kpis: [
+            { label: 'Gross Turnkey CAPEX', val: '€37,866,810' },
+            { label: 'Cost per Habitable Unit', val: '€215,152' },
+            { label: 'Build Timeline', val: '14 Months' }
+          ],
+          max: 18500000,
+          unit: '€',
+          rows: [
+            { name: 'VPO Residential (11,100 m²)', val: 17982000, pct: '47.5%' },
+            { name: 'Terraced Parking (517 bays)', val: 7496500, pct: '19.8%' },
+            { name: 'ETFE Dome, Mobile PV, Seismic & AI', val: 6850000, pct: '18.1%' },
+            { name: 'Soft Costs, Engineering & Permits (14%)', val: 4650310, pct: '12.3%' },
+            { name: 'Proximity Retail Shell (600 m²)', val: 888000, pct: '2.3%' }
+          ]
+        },
+        sale: {
+          kpis: [
+            { label: 'Total Sale Inflows', val: '€40,681,500' },
+            { label: 'Net Developer Margin', val: '+€2,814,690' },
+            { label: 'Return on Cost (ROI)', val: '7.43%' }
+          ],
+          max: 24000000,
+          unit: '€',
+          rows: [
+            { name: 'VPO Housing Sales (176 units)', val: 23598000, pct: '58.0%' },
+            { name: 'VPO Dedicated Parking (314 bays)', val: 5595000, pct: '13.8%' },
+            { name: 'Public Energy & VPO Grants', val: 5311000, pct: '13.1%' },
+            { name: 'Surplus & Retail Parking (203 bays)', val: 4770500, pct: '11.7%' },
+            { name: 'Proximity Retail Units (600 m²)', val: 1407000, pct: '3.4%' }
+          ]
+        },
+        btr: {
+          kpis: [
+            { label: 'Gross Annual Income', val: '€1,807,280/yr' },
+            { label: 'Net Operating Income', val: '€1,497,280/yr' },
+            { label: 'Net Yield on Cost', val: '4.60%' }
+          ],
+          max: 1400000,
+          unit: '€',
+          rows: [
+            { name: 'VPO Housing Rent (176 units)', val: 1354560, pct: '74.9%' },
+            { name: 'Extra & Commercial Parking Rent', val: 265980, pct: '14.7%' },
+            { name: 'Proximity Retail Rent (7 units)', val: 113940, pct: '6.3%' },
+            { name: 'PV Solar Surplus Export', val: 72800, pct: '4.0%' },
+            { name: 'Annual OPEX (Robotics, AI, Tax)', val: -310000, pct: '-17.2%', neg: true }
+          ]
+        },
+        parking: {
+          kpis: [
+            { label: 'Total Parking Spaces', val: '517 Bays' },
+            { label: 'VPO Allocation', val: '314 Bays (60.7%)' },
+            { label: 'Retail + Surplus Buffer', val: '203 Bays (39.3%)' }
+          ],
+          max: 350,
+          unit: ' bays',
+          rows: [
+            { name: 'VPO Dedicated Residential Spaces', val: 314, pct: '60.7%' },
+            { name: 'Visitor & Shared EV Fleet Buffer', val: 153, pct: '29.6%' },
+            { name: 'Proximity Retail Client Rotation', val: 35, pct: '6.8%' },
+            { name: 'Proximity Retail Staff Spaces', val: 15, pct: '2.9%' }
+          ]
+        }
+      };
+
+      function fmt(val, unit) {
+        const abs = Math.abs(val).toLocaleString('en-US');
+        if (unit === '€') return (val < 0 ? '-€' : '€') + abs;
+        return abs + unit;
+      }
+
+      function renderView(key) {
+        const data = VIEWS[key];
+        if (!data) return;
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isActive = btn.dataset.view === key;
+          btn.classList.toggle('bg-teal-700', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('bg-slate-200', !isActive);
+          btn.classList.toggle('text-slate-800', !isActive);
+        });
+
+        const kpisEl = document.getElementById('explorer-kpis');
+        kpisEl.innerHTML = data.kpis.map((k) => `
+          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500">${k.label}</div>
+            <div class="font-mono-tech text-sm font-bold text-slate-900 mt-0.5">${k.val}</div>
+          </div>
+        `).join('');
+
+        const barsEl = document.getElementById('explorer-bars');
+        barsEl.innerHTML = data.rows.map((r) => {
+          const pctWidth = Math.min(100, Math.round((Math.abs(r.val) / data.max) * 100));
+          const barColor = r.neg ? 'bg-rose-600' : 'bg-gradient-to-r from-teal-600 to-sky-600';
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                <span>${r.name}</span>
+                <span class="font-mono-tech">${fmt(r.val, data.unit)} (${r.pct})</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pctWidth}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => renderView(btn.dataset.view));
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      renderView('capex');
+    })();
+  </script>
+</body>
+</html>
+```
